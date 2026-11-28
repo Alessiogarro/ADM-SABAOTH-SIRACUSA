@@ -18,7 +18,7 @@ Sito statico (HTML, CSS e JavaScript), senza installazioni né build.
 2. Su Netlify: *Add new site → Import an existing project*, scegli il repository e conferma (nessun comando di build, cartella di pubblicazione `.`).
 
 ## Foto dei dipartimenti
-Metti le foto in `images/dipartimenti/` e, in `js/main.js`, completa l'elenco `PHOTOS`, ad esempio:
+Le foto sono in `images/dipartimenti/` e collegate nell'elenco `PHOTOS` di `js/main.js`. Per aggiungerne o cambiarne una (ad esempio Sociale):
 `var PHOTOS={"Worship":"images/dipartimenti/worship.jpg"};`
 Senza foto compare la lettera iniziale del dipartimento.
 
@@ -32,4 +32,4 @@ Tutto in `js/main.js`: `DEPS` (dipartimenti e responsabili), `DESC` (descrizioni
 Il sito è anche un'app (PWA): una volta pubblicato su Netlify (indirizzo https) si può aggiungere alla schermata Home.
 - **Android (Chrome):** compare il pulsante "Installa l'app" in fondo alla pagina, oppure menu ⋮ → *Installa app*.
 - **iPhone (Safari):** tocca *Condividi* → *Aggiungi alla schermata Home*.
-Se cambi i file, aggiorna il numero in `var CACHE="adm-sabaoth-v2"` dentro `sw.js` (ad esempio v2) per forzare l'aggiornamento sui telefoni.
+Se cambi i file, aggiorna il numero in `var CACHE="adm-sabaoth-v5"` dentro `sw.js` (ad esempio v2) per forzare l'aggiornamento sui telefoni.
