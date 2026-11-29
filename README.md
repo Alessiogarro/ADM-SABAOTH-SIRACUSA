@@ -32,4 +32,4 @@ Tutto in `js/main.js`: `DEPS` (dipartimenti e responsabili), `DESC` (descrizioni
 Il sito è anche un'app (PWA): una volta pubblicato su Netlify (indirizzo https) si può aggiungere alla schermata Home.
 - **Android (Chrome):** compare il pulsante "Installa l'app" in fondo alla pagina, oppure menu ⋮ → *Installa app*.
 - **iPhone (Safari):** tocca *Condividi* → *Aggiungi alla schermata Home*.
-Se cambi i file, aggiorna il numero in `var CACHE="adm-sabaoth-v5"` dentro `sw.js` (ad esempio v2) per forzare l'aggiornamento sui telefoni.
+Se cambi i file, aggiorna il numero in `var CACHE="adm-sabaoth-v6"` dentro `sw.js` (ad esempio v2) per forzare l'aggiornamento sui telefoni.
