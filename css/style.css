@@ -95,3 +95,4 @@ body[data-view="home"] .logo{width:7rem;height:7rem}
 .langbar select{background:#000;color:var(--hero-ink);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.4rem .9rem;font:inherit;min-height:2.25rem;color-scheme:dark}
 .ph{height:auto;aspect-ratio:3/2}
 .install{margin-top:1rem}.install p{margin:0;font-weight:600;color:var(--ink)}
+.hero .inst{margin:.75rem 0 0}.hero .insthint{margin:.6rem 0 0;font-weight:600;max-width:34rem}
