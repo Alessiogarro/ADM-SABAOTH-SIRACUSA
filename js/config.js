@@ -1,1 +1,1 @@
-window.MEMBRI\_CONFIG = { url: import.meta.env.VITE\_SUPABASE\_URL, anonKey: import.meta.env.VITE\_SUPABASE\ _ANON\_KEY };
+window.MEMBRI\_CONFIG = { url: "otdtlkvfivgizghxbaub", anonKey: "sb_publishable_pemSez4a7olWquNVaxtd_Q_I9caJGGC" };
