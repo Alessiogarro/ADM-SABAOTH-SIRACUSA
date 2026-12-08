@@ -29,7 +29,7 @@
     <p class="addr">Dove siamo: Via Raffadali 16/B, Pizzuta, Siracusa 96100</p>
     <a class="btn" href="https://maps.app.goo.gl/d8hTg7NX4uiDzxAb7?g_st=ac" target="_blank" rel="noopener">Apri la mappa</a>
   </div>
-  <nav class="nav" id="nav" aria-label="Sezioni"><button type="button" data-go="home">Home</button><button type="button" data-go="dipartimenti">Dipartimenti</button><button type="button" data-go="life-group">Life Group</button><button type="button" data-go="eventi">Eventi</button><button type="button" data-go="gruppi">Altre attività in chiesa</button><button type="button" data-go="donazioni">Donazioni</button><button type="button" data-go="registrazioni">Registrazioni</button></nav>
+  <nav class="nav" id="nav" aria-label="Sezioni"><button type="button" data-go="home">Home</button><button type="button" data-go="dipartimenti">Dipartimenti</button><button type="button" data-go="life-group">Life Group</button><button type="button" data-go="eventi">Eventi</button><button type="button" data-go="gruppi">Altre attività in chiesa</button><button type="button" data-go="donazioni">Donazioni</button><button type="button" data-go="registrazioni">Registrazioni</button><button type="button" data-go="area">Area membri</button></nav>
 </div></header>
 
 <main class="wrap">
@@ -92,10 +92,18 @@
     <p class="lead">Qui puoi rivivere tutte le attività e gli incontri che vengono fatti in chiesa. Seguici anche su Instagram e Facebook.</p>
     <div class="btns"><a class="btn" id="yt-link" href="https://m.youtube.com/results?sp=mAEA&search_query=adm+siracusa#searching" target="_blank" rel="noopener">Guarda su YouTube</a><a class="btn alt" href="https://www.instagram.com/admsabaoth?xtok=Znh0Nm9xOG95YmV2" target="_blank" rel="noopener">Instagram</a><a class="btn alt" href="https://www.facebook.com/share/1LxFjCsvwn/" target="_blank" rel="noopener">Facebook</a></div>
   </section>
+<section class="view" id="v-area" aria-labelledby="ar">
+    <h2 id="ar">Area membri</h2>
+    <p class="lead">Accedi per leggere e aggiungere le richieste di preghiera, da consultare insieme nelle riunioni del martedì.</p>
+    <div id="membri-app"></div>
+  </section>
 </main>
 
 <footer><div class="wrap">ADM Sabaoth Church · Via Raffadali 16/B, Pizzuta, Siracusa 96100</div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
 <script src="js/main.js"></script>
+<script src="js/membri.js"></script>
 </body>
 </html>
