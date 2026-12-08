@@ -204,5 +204,6 @@ async function songClick(e){
   }
 }
 
-load();
+msg("Caricamento…");
+load().catch(function(e){console.error(e);msg("Non riesco a collegarmi all’archivio. Controlla indirizzo e chiave in js/config.js (usa la chiave «anon», che inizia con eyJ). Dettaglio: "+esc(e&&e.message?e.message:e));});
 })();

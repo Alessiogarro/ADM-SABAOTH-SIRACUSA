@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controllo Area membri</title>
+<style>
+body{margin:0;font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f5f2;color:#141414}
+header{background:#000;color:#fff;padding:1.2rem 1rem;border-bottom:6px solid #e8782a}
+header h1{margin:0;font-size:1.3rem}main{max-width:44rem;margin:0 auto;padding:1rem}
+p.l{margin:.5rem 0;padding:.7rem .9rem;border-radius:8px;background:#fff;border:1px solid #ddd;border-left:6px solid #aaa}
+p.ok{border-left-color:#1a8f3c}p.ko{border-left-color:#c8102e;background:#fff3f4}p.wa{border-left-color:#e8782a}
+small{color:#555}#fine{font-weight:700;font-size:1.1rem;margin-top:1rem}
+</style></head><body>
+<header><h1>Controllo dell’Area membri</h1><div>ADM Sabaoth Church · Siracusa</div></header>
+<main><p>Questa pagina controlla un passaggio alla volta. Quando compare «Controllo finito», fai una foto o uno screenshot di tutto lo schermo e mandalo.</p><div id="out"></div><p id="fine"></p></main>
+<script>
+var out=document.getElementById("out"),ko=0;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function line(ok,t,d){if(ok===false)ko++;var p=document.createElement("p");p.className="l "+(ok===true?"ok":ok===false?"ko":"wa");
+ p.innerHTML=(ok===true?"✔ ":ok===false?"✘ ":"• ")+"<b>"+t+"</b>"+(d?"<br><small>"+d+"</small>":"");out.appendChild(p);}
+async function get(u){try{var r=await fetch(u,{cache:"no-store"});return{ok:r.ok,status:r.status,text:r.ok?await r.text():""};}catch(e){return{ok:false,status:0,text:""};}}
+function load(src){return new Promise(function(res){var s=document.createElement("script");s.src=src;s.onload=function(){res(true);};s.onerror=function(){res(false);};document.head.appendChild(s);});}
+(async function(){
+ var h=await get("index.html");
+ line(h.ok&&h.text.indexOf("membri-app")>=0,"La pagina principale contiene l’Area membri",h.ok?"":"index.html non si apre (errore "+h.status+")");
+ line(h.text.indexOf("js/config.js")>=0&&h.text.indexOf("js/membri.js")>=0,"La pagina principale collega config.js e membri.js","Se è ✘, il file index.html non è quello dell’Area membri: va caricato di nuovo.");
+ var m=await get("js/membri.js");
+ line(m.ok,"Il file js/membri.js c’è",m.ok?"":"errore "+m.status+" — controlla che sia nella cartella js");
+ line(m.text.indexOf("non si carica")>=0,"membri.js è la versione nuova","Se è ✘, il file nella cartella js è ancora quello vecchio: caricalo di nuovo.");
+ var c=await get("js/config.js");
+ line(c.ok,"Il file js/config.js c’è",c.ok?"":"errore "+c.status+" — controlla che sia nella cartella js");
+ var lib=await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js");
+ line(lib&&!!window.supabase,"La libreria di accesso si carica","Se è ✘, prova un altro browser o disattiva il blocco pubblicità.");
+ await load("js/config.js?"+Date.now());
+ var cfg=window.MEMBRI_CONFIG;
+ line(!!cfg,"config.js si legge senza errori di scrittura","Se è ✘, nel file c’è un errore: la riga deve iniziare con window.MEMBRI_CONFIG, usare virgolette dritte e finire con };");
+ if(cfg){
+  var url=String(cfg.url||"").trim(),key=String(cfg.anonKey||"").trim();
+  line(!!url,"L’indirizzo è scritto in config.js",url?esc(url):"è vuoto");
+  line(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url),"L’indirizzo ha la forma giusta (https://xxxx.supabase.co)","Senza altro dopo .supabase.co");
+  line(!!key,"La chiave è scritta in config.js",key?("inizia con «"+esc(key.slice(0,4))+"…», lunga "+key.length+" caratteri"):"è vuota");
+  var role="";try{role=JSON.parse(atob(key.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role;}catch(e){}
+  if(/^sb_secret_/.test(key)||role==="service_role")line(false,"ATTENZIONE: questa è una chiave SEGRETA","Toglila subito da config.js e usala solo nelle variabili di Netlify. Poi sostituiscila con la chiave pubblica «anon».");
+  else line(role==="anon"||/^sb_publishable_/.test(key)?true:false,"La chiave è una chiave pubblica","Deve iniziare con eyJ (chiave «anon») oppure con sb_publishable_.");
+  if(url&&key){
+   var base=url.replace(/\/$/,"");
+   var r=null;try{r=await fetch(base+"/auth/v1/settings",{headers:{apikey:key}});}catch(e){}
+   line(!!r&&r.ok,"Supabase risponde con questo indirizzo e questa chiave",r?("risposta "+r.status+(r.status===401||r.status===403?" — la chiave non è accettata":"")):"nessuna risposta: l’indirizzo è sbagliato o la rete lo blocca");
+   if(r&&r.ok){var st={};try{st=await r.json();}catch(e){}
+    line(!!(st.external&&st.external.email),"La registrazione con email è attiva su Supabase","Authentication > Sign In / Providers > Email.");
+    line(st.mailer_autoconfirm===false?true:null,"Conferma dell’email richiesta: "+(st.mailer_autoconfirm===false?"sì":"no"));}
+   var t=null;try{t=await fetch(base+"/rest/v1/prayers?select=id&limit=1",{headers:{apikey:key}});}catch(e){}
+   line(!!t&&t.status!==404,"Le tabelle dell’archivio esistono (schema.sql eseguito)",t?("risposta "+t.status+(t.status===404?" — non trovate: va eseguito schema.sql in SQL Editor":"")):"nessuna risposta");
+  }
+ }
+ document.getElementById("fine").textContent=ko?("Controllo finito: "+ko+" cosa/e da correggere (le righe con ✘)."):"Controllo finito: tutto a posto.";
+})();
+</script></body></html>
