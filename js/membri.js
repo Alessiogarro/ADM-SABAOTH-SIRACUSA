@@ -3,7 +3,10 @@
 var root=document.getElementById("membri-app");if(!root)return;
 var cfg=window.MEMBRI_CONFIG||{};
 function msg(t){root.innerHTML='<p class="msg">'+t+'</p>';}
-if(!cfg.url||!cfg.anonKey||!window.supabase){msg("L’area membri non è ancora configurata.");return;}
+if(typeof window.MEMBRI_CONFIG==="undefined"){msg("Il file js/config.js non si carica o contiene un errore di scrittura. Controlla che la riga inizi con window.MEMBRI_CONFIG e finisca con };");return;}
+if(!window.supabase){msg("La libreria di accesso (Supabase) non si carica. Controlla la connessione o disattiva il blocco pubblicità, poi ricarica con Ctrl+F5.");return;}
+if(!cfg.url||!cfg.anonKey){msg("In js/config.js mancano l’indirizzo o la chiave: devono essere tra virgolette, scritti dopo url: e anonKey:.");return;}
+if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(cfg.url)){msg("L’indirizzo scritto in js/config.js non sembra corretto: deve avere la forma https://xxxx.supabase.co, senza altro dopo.");return;}
 var sb=window.supabase.createClient(cfg.url,cfg.anonKey);
 var user=null,profile=null,allPrayers=[],meeting=false,q="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -201,5 +204,6 @@ async function songClick(e){
   }
 }
 
-load();
+msg("Caricamento…");
+load().catch(function(e){console.error(e);msg("Non riesco a collegarmi all’archivio. Controlla indirizzo e chiave in js/config.js (usa la chiave «anon», che inizia con eyJ). Dettaglio: "+esc(e&&e.message?e.message:e));});
 })();
