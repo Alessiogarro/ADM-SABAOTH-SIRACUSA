@@ -12,14 +12,54 @@ var user=null,profile=null,allPrayers=[],meeting=false,q="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmt(d){try{return new Date(d).toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});}catch(e){return"";}}
 
-async function load(){
-  var r=await sb.auth.getSession();user=r.data.session?r.data.session.user:null;
-  if(!user){showAuth();return;}
-  var p=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
-  profile=p.data;
-  if(!profile||!profile.approved){showPending();return;}
+
+async function load() {
+  var r = await sb.auth.getSession();
+
+  if (r.error) {
+    msg("Errore sessione: " + r.error.message);
+    return;
+  }
+
+  user = r.data.session ? r.data.session.user : null;
+
+  if (!user) {
+    showAuth();
+    return;
+  }
+
+  console.log("UTENTE AUTENTICATO:", user.email);
+  console.log("ID UTENTE:", user.id);
+
+  var p = await sb
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  console.log("RISULTATO PROFILO:", p.data);
+  console.log("ERRORE PROFILO:", p.error);
+
+  if (p.error) {
+    msg("Errore lettura profilo: " + p.error.message);
+    return;
+  }
+
+  profile = p.data;
+
+  if (!profile) {
+    msg("Profilo non trovato per l'account: " + user.email);
+    return;
+  }
+
+  if (!profile.approved) {
+    showPending();
+    return;
+  }
+
   showApp();
 }
+
 
 function showAuth(){
   root.innerHTML='<div class="tabs"><button type="button" class="alt on" data-t="in">Accedi</button><button type="button" class="alt" data-t="up">Registrati</button></div>'+
